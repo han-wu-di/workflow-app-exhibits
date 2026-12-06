@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>设备目录分类筛选</title>
+<style>
+*{box-sizing:border-box}body{background:#edece6;color:#232923;font:16px/1.6 system-ui,sans-serif;margin:0}main{max-width:850px;margin:8vh auto;padding:30px}h1{font-size:clamp(2rem,6vw,4rem);line-height:1.1;margin:0 0 18px}p{margin:0 0 28px}nav{display:flex;flex-wrap:wrap;gap:8px}button{font:inherit;padding:6px 20px;border:1px solid #8a9087;color:inherit;border-radius:24px;background:transparent;cursor:pointer}button[aria-pressed=true]{background:#214f41;border-color:#214f41;color:white}output{display:block;margin:25px 0 8px}ul{list-style:none;padding:0;margin:0;border-top:2px solid #303f35}li{display:flex;justify-content:space-between;padding:19px 6px;border-bottom:1px solid #b9beb4}li span{color:#566356}
+</style>
+<main>
+<h1>设备目录</h1><p>选择设备类别，查看这组虚构库存中有多少台符合条件。</p>
+<nav aria-label="按类别筛选"></nav><output aria-live="polite"></output><ul></ul>
+</main>
+<script>
+const inventory = [
+  {name:'卧式教学车床',type:'车床'},
+  {name:'立式试验铣床',type:'铣床'},
+  {name:'数控训练车床',type:'车床'},
+  {name:'平面实验磨床',type:'磨床'}
+];
+const filters = document.querySelector('nav');
+function select(type) {
+  const rows = type === '全部' ? inventory : inventory.filter(item => item.type === type);
+  for (const button of filters.children) button.setAttribute('aria-pressed',String(button.textContent === type));
+  const items = rows.map(item => {
+    const row = document.createElement('li');
+    const label = document.createElement('span');
+    label.textContent = item.type;
+    row.append(item.name,label);
+    return row;
+  });
+  document.querySelector('ul').replaceChildren(...items);
+  document.querySelector('output').textContent = '共 ' + rows.length + ' 台';
+}
+for (const type of ['全部', ...new Set(inventory.map(item => item.type))]) {
+  const button = document.createElement('button');
+  button.textContent = type;
+  button.onclick = () => select(type);
+  filters.append(button);
+}
+select('全部');
+</script>
+</html>

@@ -1,0 +1,18 @@
+{
+  "example_type": "synthetic",
+  "input": {
+    "data": {
+      "transcripts": [
+        {
+          "speaker_name": "提问者",
+          "text": "你怎样检查库存计算？"
+        },
+        {
+          "speaker_name": "回答者",
+          "text": "我会先用两笔模拟订单核对。"
+        }
+      ]
+    }
+  },
+  "observed_output": "提问者: 你怎样检查库存计算？\n回答者: 我会先用两笔模拟订单核对。"
+}
